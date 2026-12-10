@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2E3136">
+<title>Pspsps</title>
+<meta name="description" content="Translate English into secret cat sounds and back again. Lossless, word-for-word, works offline.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="scroller" id="scroller">
+
+  <section class="panel cover" aria-label="Cover">
+    <img src="assets/cover.png" alt="Black-and-white cat artwork with a pink emblem" draggable="false">
+  </section>
+
+  <section class="panel app" id="appPanel" dir="ltr">
+    <div class="wrap">
+
+      <div class="tabs" role="tablist" aria-label="Translation direction">
+        <button class="tab" id="tab-h2c" role="tab" aria-selected="true" aria-controls="panel">
+          Human → Cat
+        </button>
+        <button class="tab" id="tab-c2h" role="tab" aria-selected="false" aria-controls="panel">
+          Cat → Human
+        </button>
+      </div>
+
+      <main class="card" id="panel" role="tabpanel">
+        <div class="label">
+          <b id="inLabel">Your message</b>
+          <span id="inHint" hidden></span>
+        </div>
+        <textarea dir="auto" id="input" spellcheck="true" autocomplete="off"
+          placeholder="Type here…"
+          aria-describedby="inHint"></textarea>
+
+        <div class="swap">
+          <button id="swapBtn" type="button" title="Swap direction">
+            <span class="ico" aria-hidden="true">&lt;-&gt;</span> Swap
+          </button>
+        </div>
+
+        <div class="label">
+          <b id="outLabel">Cat translation</b>
+          <span id="outHint" hidden></span>
+        </div>
+        <div dir="auto" class="out empty" id="output" aria-live="polite"><span class="placeholder"></span></div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="copyBtn" type="button">
+            <span class="ico" aria-hidden="true" id="copyIcon">[ ]</span> <span id="copyText">Copy</span>
+          </button>
+          <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
+        </div>
+
+        <div class="stats" id="stats" hidden>
+          <span class="pill"><b id="stWords">0</b> words</span>
+          <span class="pill"><b id="stSyl">0</b> cat syllables</span>
+          <span class="pill"><b id="stRatio">0</b>× length</span>
+        </div>
+      </main>
+      <span id="dictSize" hidden></span>
+    </div>
+  </section>
+</div>
+
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/dictionary.js" defer></script>
+<script src="js/codec.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
